@@ -40,7 +40,7 @@ insert(home,links('guides/',items),'<section class="note">')
 for sub,group in [('csv',items[:1]),('ime',items[1:3])]:
     insert(root/sub/'index.html',links('../guides/',group),'<section class="note">')
 header=home.read_text().split('<body>')[1].split('<main')[0].replace('href="./','href="../../').replace(' aria-current="page"','')
-footer=home.read_text().split('</main>')[-1]
+footer=home.read_text().split('</main>')[-1].replace('src="./js/', 'src="../../js/')
 for slug,label,title,name,file,install,lead,intro,expected in items:
     dest=root/'guides'/slug
     dest.mkdir(exist_ok=True)

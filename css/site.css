@@ -29,3 +29,8 @@ h2,h3{letter-spacing:-.035em}
 .recipe pre{color:#eef0ff;background:var(--dark);padding:22px;overflow:auto;border-radius:16px;font:14px/1.7 ui-monospace,monospace;margin-bottom:34px}
 .step{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}.step h2{margin:0}
 .recipe .install>div{min-width:0}
+.privacy-link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+.privacy-choice:not([hidden]){position:fixed;bottom:14px;right:14px;z-index:50;width:min(425px,100% - 28px);display:flex;flex-wrap:wrap;gap:10px;padding:16px 19px;border-radius:16px;border:1px solid var(--line);background:var(--paper);box-shadow:0 6px 30px #18132b22;font-size:14px}
+.privacy-choice p{margin:0;flex:1 0 100%}
+.privacy-choice button{cursor:pointer;padding:7px 15px;color:var(--accent);border:1px solid var(--line);border-radius:9px;background:#f3f1ff;font-weight:600}
+.privacy-choice button:hover{border-color:var(--accent)}
