@@ -33,7 +33,7 @@ class FixtureTests(unittest.TestCase):
                 self.assertEqual(rows, json.loads((FIX / f['expected']).read_text()))
 
     def test_static_links_resolve_under_subpath(self):
-        for page in [ROOT / 'index.html', ROOT / 'csv/index.html', ROOT / 'ime/index.html']:
+        for page in [ROOT / 'index.html', ROOT / 'ime/index.html', ROOT / 'csv/index.html', *(ROOT / 'guides').glob('*/index.html')]:
             parser = Links()
             parser.feed(page.read_text())
             for link in parser.links:

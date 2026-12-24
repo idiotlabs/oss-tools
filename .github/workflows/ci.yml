@@ -21,3 +21,4 @@ jobs:
         with:
           python-version: '3.12'
       - run: npm test
+      - run: python3 guides/build.py && git diff --exit-code

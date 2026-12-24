@@ -41,3 +41,9 @@ The recorder captures only allowlisted event types, field names, composition fla
 ## Verification and licensing
 
 `npm test` checks the record schema, privacy filtering, fixture decoding and static links. The optional browser smoke test uses a temporary Chromium profile and local server. CSV fixtures and IME schema/recorder code originate in the sibling MIT-licensed OSS packages. See `LICENSE`.
+
+## Integration guides
+
+[Choose a runnable example](https://idiotlabs.github.io/oss-tools/#guides) for CSV encoding, IME confirmation, Unicode backspace, streaming Markdown, SSE chunk boundaries or Korean search. Download a single example and run it in a disposable project with the dependencies shown. The JavaScript examples target Node 22+, the Python example targets Python 3.10+, and the Dart example needs an existing Dart 3.4+ project.
+
+Edit the code samples and page definitions under `guides/`, then run `python3 guides/build.py` and `npm test`. Commit the generated HTML and sitemap along with the source. Pages serve the examples as text for download. No user input is uploaded.

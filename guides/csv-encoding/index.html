@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test CP949 and Shift JIS CSV imports · Dev Input Lab</title><meta name="description" content="An importer can split every row correctly and still corrupt names. Test the raw bytes before opening the file in a spreadsheet.">
+<link rel="canonical" href="https://idiotlabs.github.io/oss-tools/guides/csv-encoding/"><meta property="og:url" content="https://idiotlabs.github.io/oss-tools/guides/csv-encoding/"><meta property="og:title" content="Test CP949 and Shift JIS CSV imports">
+<link rel="icon" href="../../assets/mark.svg"><link rel="stylesheet" href="../../css/site.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6 3 16l8 10M21 6l8 10-8 10M18 5l-5 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Dev Input Lab</span></a><nav aria-label="Main navigation"><a href="../../">Overview</a><a href="../../csv/">CSV fixtures</a><a href="../../ime/">IME recorder</a></nav><span class="pill navpill"><i></i> Open source</span></div></header>
+<main id="main" class="wrap recipe">
+<a href="../../#guides" class="tag">← ALL GUIDES</a>
+<h1>Test CP949 and Shift JIS CSV imports</h1><p class="lead">An importer can split every row correctly and still corrupt names. Test the raw bytes before opening the file in a spreadsheet.</p><p>Start with the <a download href="../../fixtures/csv/cp949-extension.csv">CP949 extension file</a>. The second row must contain 똠 and 한글, separated by a semicolon. Compare with <a href="../../fixtures/csv/cp949-extension.json">the expected cells</a>. Then try <a download href="../../fixtures/csv/cp932-basic.csv">Japanese CP932</a> and look for さくら and 東京.</p>
+<section class="install"><div><span class="tag">01 / INSTALL</span><div class="command"><code>npm install -D csv-locale-lab csv-parse papaparse</code>
+<button class="copy" data-copy="npm install -D csv-locale-lab csv-parse papaparse">Copy</button><span class="copy-status" role="status"></span></div></div></section>
+<div class="step"><h2>Run the check</h2><a download href="../csv-import.mjs">Download csv-import.mjs ↓</a></div>
+<p>Save the file in your project and run <code>node csv-import.mjs</code>.</p>
+<pre><code>import assert from &#x27;node:assert/strict&#x27;;
+import { parse } from &#x27;csv-parse/sync&#x27;;
+import Papa from &#x27;papaparse&#x27;;
+import { decodeCsv, loadFixtures } from &#x27;csv-locale-lab&#x27;;
+
+// Supply the known encoding and delimiter from your import contract.
+const fixtures = await loadFixtures();
+for (const { id, bytes, encoding, delimiter, expected } of fixtures) {
+  const text = decodeCsv(bytes, encoding);
+  const csvParseRows = parse(text, { delimiter });
+  const papaResult = Papa.parse(text, { delimiter, skipEmptyLines: true });
+  assert.deepEqual(papaResult.errors, [], id + &#x27;: Papa Parse errors&#x27;);
+  assert.deepEqual(csvParseRows, expected, id + &#x27;: csv-parse&#x27;);
+  assert.deepEqual(papaResult.data, expected, id + &#x27;: Papa Parse&#x27;);
+}
+console.log(`csv-parse and Papa Parse verified ${fixtures.length} CSV fixtures`);</code></pre>
+<h2>What to expect</h2><p>Both parsers should pass 15 fixtures. Replace one parser with your importer and keep the assertions. This test supplies the encoding explicitly. It does not detect encodings.</p>
+<p class="resources"><a href="https://www.npmjs.com/package/csv-locale-lab">csv-locale-lab ↗</a> · <a href="https://github.com/idiotlabs/csv-locale-lab">GitHub ↗</a></p>
+<section class="recipes" id="guides"><h2>Integration guides</h2><div><a href="../ime-enter/"><small>IME</small>Stop Enter from sending chat during IME composition →</a><a href="../emoji-backspace/"><small>Unicode</small>Test emoji backspace with Intl.Segmenter →</a><a href="../streaming-markdown/"><small>Markdown</small>Test streaming Markdown against final HTML →</a><a href="../sse-chunks/"><small>Python</small>Test SSE chunk boundaries with HTTPX →</a><a href="../korean-search/"><small>Dart</small>Korean initial search and particles in Dart →</a></div></section></main><script type="module" src="../../js/copy.js"></script>
+<footer><div class="wrap foot"><span>Dev Input Lab <span class="muted">/ Developer utilities</span></span><span>Local-first · MIT licensed</span></div></footer></body></html>

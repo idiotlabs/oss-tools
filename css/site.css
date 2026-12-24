@@ -19,3 +19,13 @@ h2,h3{letter-spacing:-.035em}
 .resources a:hover{text-decoration:underline}
 .copy-status{color:var(--muted);font-size:12px}
 @media(max-width:620px){.install{align-items:start;flex-direction:column}}
+.recipes{margin:28px 0}.recipes>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:12px}
+.recipes a{background:white;border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;font-weight:660;line-height:1.4}
+.recipes a:hover,.recipes a:focus-visible{border-color:var(--accent);color:var(--accent)}
+.recipes small{display:block;font:700 11px ui-monospace,monospace;text-transform:uppercase;color:var(--accent);letter-spacing:.09em;margin-bottom:8px}
+.recipe{max-width:820px;padding:50px 0;overflow-wrap:anywhere}
+.recipe h1{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-.04em;margin:24px 0}
+.recipe p{margin:18px 0 28px;line-height:1.7}.recipe p a,.step a{color:var(--accent);font-weight:600}
+.recipe pre{color:#eef0ff;background:var(--dark);padding:22px;overflow:auto;border-radius:16px;font:14px/1.7 ui-monospace,monospace;margin-bottom:34px}
+.step{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}.step h2{margin:0}
+.recipe .install>div{min-width:0}

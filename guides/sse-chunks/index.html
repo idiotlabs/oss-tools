@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test SSE chunk boundaries with HTTPX · Dev Input Lab</title><meta name="description" content="An HTTP read can end halfway through a UTF-8 character or between CR and LF. A parser should emit the same events regardless of those cuts.">
+<link rel="canonical" href="https://idiotlabs.github.io/oss-tools/guides/sse-chunks/"><meta property="og:url" content="https://idiotlabs.github.io/oss-tools/guides/sse-chunks/"><meta property="og:title" content="Test SSE chunk boundaries with HTTPX">
+<link rel="icon" href="../../assets/mark.svg"><link rel="stylesheet" href="../../css/site.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6 3 16l8 10M21 6l8 10-8 10M18 5l-5 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Dev Input Lab</span></a><nav aria-label="Main navigation"><a href="../../">Overview</a><a href="../../csv/">CSV fixtures</a><a href="../../ime/">IME recorder</a></nav><span class="pill navpill"><i></i> Open source</span></div></header>
+<main id="main" class="wrap recipe">
+<a href="../../#guides" class="tag">← ALL GUIDES</a>
+<h1>Test SSE chunk boundaries with HTTPX</h1><p class="lead">An HTTP read can end halfway through a UTF-8 character or between CR and LF. A parser should emit the same events regardless of those cuts.</p><p>Use a mock transport and a fixed Korean message with an emoji. Test each single byte split and then one-byte delivery against the whole response. No API key or network request is needed after installation.</p>
+<section class="install"><div><span class="tag">01 / INSTALL</span><div class="command"><code>python -m pip install &#x27;sse-splitcheck[examples]&#x27;</code>
+<button class="copy" data-copy="python -m pip install &#x27;sse-splitcheck[examples]&#x27;">Copy</button><span class="copy-status" role="status"></span></div></div></section>
+<div class="step"><h2>Run the check</h2><a download href="../sse.py">Download sse.py ↓</a></div>
+<p>Save the file in your project and run <code>python sse.py</code>.</p>
+<pre><code>&quot;&quot;&quot;Check httpx-sse against synthetic byte delivery without a network server.&quot;&quot;&quot;
+import asyncio
+from collections.abc import AsyncIterable
+
+import httpx
+from httpx_sse import aconnect_sse
+from sse_splitcheck import find_failure
+
+
+class ByteStream(httpx.AsyncByteStream):
+    def __init__(self, source: AsyncIterable[bytes]):
+        self.source = source
+
+    async def __aiter__(self):
+        async for chunk in self.source:
+            yield chunk
+
+
+async def parse_sse(source: AsyncIterable[bytes]):
+    def respond(request: httpx.Request) -&gt; httpx.Response:
+        return httpx.Response(
+            200, headers={&quot;content-type&quot;: &quot;text/event-stream&quot;}, stream=ByteStream(source)
+        )
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+        async with aconnect_sse(client, &quot;GET&quot;, &quot;https://example.test/events&quot;) as events:
+            async for event in events.aiter_sse():
+                yield {&quot;event&quot;: event.event, &quot;data&quot;: event.data, &quot;id&quot;: event.id, &quot;retry&quot;: event.retry}
+
+
+async def main():
+    payload = &quot;id: 7\r\nevent: token\r\ndata: 안녕 👋\r\n\r\n&quot;.encode()
+    failure = await find_failure(parse_sse, payload)
+    if failure:
+        raise AssertionError(str(failure))
+    print(&quot;All tested httpx-sse partitions match&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())</code></pre>
+<h2>What to expect</h2><p>Expect all tested partitions to match. Replace parse_sse with your own async parser. Also test expected event values separately because a consistently wrong parser can still pass this comparison.</p>
+<p class="resources"><a href="https://pypi.org/project/sse-splitcheck">sse-splitcheck ↗</a> · <a href="https://github.com/idiotlabs/sse-splitcheck">GitHub ↗</a></p>
+<section class="recipes" id="guides"><h2>Integration guides</h2><div><a href="../csv-encoding/"><small>CSV</small>Test CP949 and Shift JIS CSV imports →</a><a href="../ime-enter/"><small>IME</small>Stop Enter from sending chat during IME composition →</a><a href="../emoji-backspace/"><small>Unicode</small>Test emoji backspace with Intl.Segmenter →</a><a href="../streaming-markdown/"><small>Markdown</small>Test streaming Markdown against final HTML →</a><a href="../korean-search/"><small>Dart</small>Korean initial search and particles in Dart →</a></div></section></main><script type="module" src="../../js/copy.js"></script>
+<footer><div class="wrap foot"><span>Dev Input Lab <span class="muted">/ Developer utilities</span></span><span>Local-first · MIT licensed</span></div></footer></body></html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop Enter from sending chat during IME composition · Dev Input Lab</title><meta name="description" content="When someone confirms a Japanese, Korean or Chinese candidate, Enter can also trigger the chat shortcut. Test confirmation and ordinary submission separately.">
+<link rel="canonical" href="https://idiotlabs.github.io/oss-tools/guides/ime-enter/"><meta property="og:url" content="https://idiotlabs.github.io/oss-tools/guides/ime-enter/"><meta property="og:title" content="Stop Enter from sending chat during IME composition">
+<link rel="icon" href="../../assets/mark.svg"><link rel="stylesheet" href="../../css/site.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6 3 16l8 10M21 6l8 10-8 10M18 5l-5 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Dev Input Lab</span></a><nav aria-label="Main navigation"><a href="../../">Overview</a><a href="../../csv/">CSV fixtures</a><a href="../../ime/">IME recorder</a></nav><span class="pill navpill"><i></i> Open source</span></div></header>
+<main id="main" class="wrap recipe">
+<a href="../../#guides" class="tag">← ALL GUIDES</a>
+<h1>Stop Enter from sending chat during IME composition</h1><p class="lead">When someone confirms a Japanese, Korean or Chinese candidate, Enter can also trigger the chat shortcut. Test confirmation and ordinary submission separately.</p><p>In the <a href="../../ime/">recorder</a>, choose Japanese and Commit. Confirm the requested phrase with Enter and export JSON. Run <code>npx ime-atlas outcome recording.json</code> with your filename. Check where keydown falls relative to compositionend. The recorder shows event order, not whether your app sent a message.</p>
+<section class="install"><div><span class="tag">01 / INSTALL</span><div class="command"><code>npm install -D ime-atlas</code>
+<button class="copy" data-copy="npm install -D ime-atlas">Copy</button><span class="copy-status" role="status"></span></div></div></section>
+<div class="step"><h2>Run the check</h2><a download href="../enter.mjs">Download enter.mjs ↓</a></div>
+<p>Save the file in your project and run <code>node enter.mjs</code>.</p>
+<pre><code>export function createChatEnterHandler(send) {
+  let composing = false;
+  return {
+    compositionstart() { composing = true; },
+    compositionend() { composing = false; },
+    keydown(event) {
+      // Some browsers report the IME confirmation key with legacy keyCode 229.
+      if (event.key !== &#x27;Enter&#x27; || event.shiftKey || composing ||
+          event.isComposing || event.keyCode === 229 || event.repeat) return;
+      event.preventDefault();
+      send();
+    }
+  };
+}
+
+// Synthetic test. In the browser attach these three handlers to the textarea.
+let sends = 0;
+const chat = createChatEnterHandler(() =&gt; sends++);
+const enter = { key: &#x27;Enter&#x27;, preventDefault() {} };
+chat.compositionstart();
+chat.keydown({ ...enter, isComposing: true });
+chat.compositionend();
+if (sends !== 0) throw Error(&#x27;Unexpected send during conversion&#x27;);
+chat.keydown(enter);
+if (sends !== 1) throw Error(&#x27;Expected one ordinary send&#x27;);
+console.log(&#x27;Conversion: 0 sends. Ordinary Enter: 1 send.&#x27;);
+
+if (process.argv[2]) {
+  const { readFile } = await import(&#x27;node:fs/promises&#x27;);
+  const { validateRecord } = await import(&#x27;ime-atlas&#x27;);
+  const record = JSON.parse(await readFile(process.argv[2], &#x27;utf8&#x27;));
+  if (!validateRecord(record).valid) throw Error(&#x27;Invalid IME Atlas record&#x27;);
+  let confirmations = 0;
+  let submitted = 0;
+  const replay = createChatEnterHandler(() =&gt; submitted++);
+  for (const e of record.events) {
+    if (e.type === &#x27;compositionstart&#x27;) replay.compositionstart();
+    if (e.type === &#x27;compositionend&#x27;) replay.compositionend();
+    if (e.type === &#x27;keydown&#x27; &amp;&amp; e.detail === &#x27;confirm&#x27;) {
+      confirmations++;
+      replay.keydown({ ...enter, isComposing: e.composing });
+    }
+  }
+  // Sanitized records omit keyCode, repeat and modifier keys.
+  console.log({ confirmations, simulatedSends: submitted });
+}</code></pre>
+<h2>What to expect</h2><p>Pass an exported commit recording as a second argument with <code>node enter.mjs recording.json</code> to count confirmation events. The synthetic check expects zero sends during conversion and one afterward. Attach the returned handlers to compositionstart, compositionend and keydown on your textarea. Check a real keyboard too. Event order varies and the legacy 229 guard is a fallback.</p>
+<p class="resources"><a href="https://www.npmjs.com/package/ime-atlas">ime-atlas ↗</a> · <a href="https://github.com/idiotlabs/ime-atlas">GitHub ↗</a></p>
+<section class="recipes" id="guides"><h2>Integration guides</h2><div><a href="../csv-encoding/"><small>CSV</small>Test CP949 and Shift JIS CSV imports →</a><a href="../emoji-backspace/"><small>Unicode</small>Test emoji backspace with Intl.Segmenter →</a><a href="../streaming-markdown/"><small>Markdown</small>Test streaming Markdown against final HTML →</a><a href="../sse-chunks/"><small>Python</small>Test SSE chunk boundaries with HTTPX →</a><a href="../korean-search/"><small>Dart</small>Korean initial search and particles in Dart →</a></div></section></main><script type="module" src="../../js/copy.js"></script>
+<footer><div class="wrap foot"><span>Dev Input Lab <span class="muted">/ Developer utilities</span></span><span>Local-first · MIT licensed</span></div></footer></body></html>

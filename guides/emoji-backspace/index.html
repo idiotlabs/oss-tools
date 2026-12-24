@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test emoji backspace with Intl.Segmenter · Dev Input Lab</title><meta name="description" content="Deleting a single code point can leave part of an emoji behind. Test both the visible text and the cursor after deletion.">
+<link rel="canonical" href="https://idiotlabs.github.io/oss-tools/guides/emoji-backspace/"><meta property="og:url" content="https://idiotlabs.github.io/oss-tools/guides/emoji-backspace/"><meta property="og:title" content="Test emoji backspace with Intl.Segmenter">
+<link rel="icon" href="../../assets/mark.svg"><link rel="stylesheet" href="../../css/site.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6 3 16l8 10M21 6l8 10-8 10M18 5l-5 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Dev Input Lab</span></a><nav aria-label="Main navigation"><a href="../../">Overview</a><a href="../../csv/">CSV fixtures</a><a href="../../ime/">IME recorder</a></nav><span class="pill navpill"><i></i> Open source</span></div></header>
+<main id="main" class="wrap recipe">
+<a href="../../#guides" class="tag">← ALL GUIDES</a>
+<h1>Test emoji backspace with Intl.Segmenter</h1><p class="lead">Deleting a single code point can leave part of an emoji behind. Test both the visible text and the cursor after deletion.</p><p>Try 👩🏽‍💻 before an exclamation mark. For a grapheme-based editor a single backspace just before the mark should remove the entire emoji. A JavaScript string offset counts UTF-16 units, while a byte-based editor may report UTF-8 offsets.</p>
+<section class="install"><div><span class="tag">01 / INSTALL</span><div class="command"><code>npm install -D grapheme-edit-cases</code>
+<button class="copy" data-copy="npm install -D grapheme-edit-cases">Copy</button><span class="copy-status" role="status"></span></div></div></section>
+<div class="step"><h2>Run the check</h2><a download href="../backspace.mjs">Download backspace.mjs ↓</a></div>
+<p>Save the file in your project and run <code>node backspace.mjs</code>.</p>
+<pre><code>import assert from &#x27;node:assert/strict&#x27;;
+import { loadCases } from &#x27;grapheme-edit-cases&#x27;;
+
+const segmenter = new Intl.Segmenter(&#x27;und&#x27;, { granularity: &#x27;grapheme&#x27; });
+
+// Replace this function with the backspace handler from your editor.
+function backspace(text, cursor) {
+  const preceding = cursor &gt; 0 ? segmenter.segment(text).containing(cursor - 1) : null;
+  const start = preceding?.index ?? cursor;
+  const result = text.slice(0, start) + text.slice(cursor);
+  return {
+    text: result,
+    cursor: { utf16: start, utf8: Buffer.byteLength(result.slice(0, start)) }
+  };
+}
+
+const cases = (await loadCases()).filter(c =&gt;
+  c.profile === &#x27;grapheme&#x27; &amp;&amp; c.operation.type === &#x27;backspace&#x27;
+);
+assert.ok(cases.length &gt; 0);
+for (const c of cases) {
+  assert.deepEqual(backspace(c.input.text, c.input.cursor.utf16), c.expected, c.id);
+}
+console.log(`Checked ${cases.length} grapheme backspace cases`);</code></pre>
+<h2>What to expect</h2><p>All 13 grapheme backspace cases should pass. Replace backspace with your editor adapter. Use the codepoint profile instead if that is your intended deletion policy.</p>
+<p class="resources"><a href="https://www.npmjs.com/package/grapheme-edit-cases">grapheme-edit-cases ↗</a> · <a href="https://github.com/idiotlabs/grapheme-edit-cases">GitHub ↗</a></p>
+<section class="recipes" id="guides"><h2>Integration guides</h2><div><a href="../csv-encoding/"><small>CSV</small>Test CP949 and Shift JIS CSV imports →</a><a href="../ime-enter/"><small>IME</small>Stop Enter from sending chat during IME composition →</a><a href="../streaming-markdown/"><small>Markdown</small>Test streaming Markdown against final HTML →</a><a href="../sse-chunks/"><small>Python</small>Test SSE chunk boundaries with HTTPX →</a><a href="../korean-search/"><small>Dart</small>Korean initial search and particles in Dart →</a></div></section></main><script type="module" src="../../js/copy.js"></script>
+<footer><div class="wrap foot"><span>Dev Input Lab <span class="muted">/ Developer utilities</span></span><span>Local-first · MIT licensed</span></div></footer></body></html>

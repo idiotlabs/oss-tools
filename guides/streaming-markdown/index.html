@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test streaming Markdown against final HTML · Dev Input Lab</title><meta name="description" content="A stream can finish with broken links even when every individual update looks reasonable. Split a link just before its closing parenthesis.">
+<link rel="canonical" href="https://idiotlabs.github.io/oss-tools/guides/streaming-markdown/"><meta property="og:url" content="https://idiotlabs.github.io/oss-tools/guides/streaming-markdown/"><meta property="og:title" content="Test streaming Markdown against final HTML">
+<link rel="icon" href="../../assets/mark.svg"><link rel="stylesheet" href="../../css/site.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../../"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6 3 16l8 10M21 6l8 10-8 10M18 5l-5 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Dev Input Lab</span></a><nav aria-label="Main navigation"><a href="../../">Overview</a><a href="../../csv/">CSV fixtures</a><a href="../../ime/">IME recorder</a></nav><span class="pill navpill"><i></i> Open source</span></div></header>
+<main id="main" class="wrap recipe">
+<a href="../../#guides" class="tag">← ALL GUIDES</a>
+<h1>Test streaming Markdown against final HTML</h1><p class="lead">A stream can finish with broken links even when every individual update looks reasonable. Split a link just before its closing parenthesis.</p><p>Run the same source through two paths. The first renders each chunk independently and joins the HTML. The second keeps the Markdown source and renders the accumulated text. Only the final output is compared.</p>
+<section class="install"><div><span class="tag">01 / INSTALL</span><div class="command"><code>npm install -D streammark-check marked</code>
+<button class="copy" data-copy="npm install -D streammark-check marked">Copy</button><span class="copy-status" role="status"></span></div></div></section>
+<div class="step"><h2>Run the check</h2><a download href="../markdown.mjs">Download markdown.mjs ↓</a></div>
+<p>Save the file in your project and run <code>node markdown.mjs</code>.</p>
+<pre><code>import assert from &#x27;node:assert/strict&#x27;;
+import { marked } from &#x27;marked&#x27;;
+import { checkChunks } from &#x27;streammark-check&#x27;;
+import { markedAdapter } from &#x27;streammark-check/adapters&#x27;;
+
+// Simulate an app that renders each incoming chunk independently.
+const chunkRenderer = {
+  render: source =&gt; marked.parse(source),
+  createStream() {
+    let html = &#x27;&#x27;;
+    return {
+      async push(chunk) { html += await marked.parse(chunk); },
+      finish() { return html; }
+    };
+  }
+};
+
+const chunks = [&#x27;Read [this](https://example.org&#x27;, &#x27;)&#x27;];
+const result = await checkChunks(chunkRenderer, chunks);
+assert.equal(result.equal, false);
+console.log(&#x27;Independent chunk rendering differs from batch HTML&#x27;);
+
+// A baseline that buffers source before rendering produces batch-equivalent HTML.
+// Replace it with your app&#x27;s stream adapter to test its real state and finish().
+assert.equal((await checkChunks(markedAdapter(marked), chunks)).equal, true);
+console.log(&#x27;Buffered marked rendering matches batch HTML&#x27;);</code></pre>
+<h2>What to expect</h2><p>The first comparison should differ and the buffered one should match. Replace the first adapter with your renderer and assert equality for your regression test. This example does not measure intermediate flicker.</p>
+<p class="resources"><a href="https://www.npmjs.com/package/streammark-check">streammark-check ↗</a> · <a href="https://github.com/idiotlabs/streammark-check">GitHub ↗</a></p>
+<section class="recipes" id="guides"><h2>Integration guides</h2><div><a href="../csv-encoding/"><small>CSV</small>Test CP949 and Shift JIS CSV imports →</a><a href="../ime-enter/"><small>IME</small>Stop Enter from sending chat during IME composition →</a><a href="../emoji-backspace/"><small>Unicode</small>Test emoji backspace with Intl.Segmenter →</a><a href="../sse-chunks/"><small>Python</small>Test SSE chunk boundaries with HTTPX →</a><a href="../korean-search/"><small>Dart</small>Korean initial search and particles in Dart →</a></div></section></main><script type="module" src="../../js/copy.js"></script>
+<footer><div class="wrap foot"><span>Dev Input Lab <span class="muted">/ Developer utilities</span></span><span>Local-first · MIT licensed</span></div></footer></body></html>
