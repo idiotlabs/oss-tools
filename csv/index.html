@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV fixture library · Dev Input Lab</title><meta name="description" content="Download 15 multilingual CSV fixtures with original bytes and expected cell arrays.">
+<meta property="og:title" content="CSV fixture library · Dev Input Lab"><meta property="og:description" content="Download 15 multilingual CSV fixtures with original bytes and expected cell arrays.">
+<link rel="canonical" href="https://idiotlabs.github.io/oss-tools/csv/"><meta property="og:url" content="https://idiotlabs.github.io/oss-tools/csv/"><meta name="theme-color" content="#171c2f"><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../css/site.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap nav"><a class="brand" href="../"><span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6 3 16l8 10M21 6l8 10-8 10M18 5l-5 22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Dev Input Lab</span></a><nav aria-label="Main navigation"><a href="../">Overview</a><a href="../csv/" aria-current="page">CSV fixtures</a><a href="../ime/">IME recorder</a></nav><span class="pill navpill"><i></i> Open source</span></div></header>
+<main id="main" class="wrap">
+<section class="subhero"><div class="eyebrow"><span class="dot"></span> TOOL 01 / FIXTURES</div><h1>CSV fixture library<span class="accent">.</span></h1><p class="lead">Test your importer with original encoded bytes and matching expected cell arrays.</p></section>
+<section class="install" aria-label="Package resources"><div><span class="tag">USE THE PACKAGE</span><div class="command"><code>npm install -D csv-locale-lab</code><button type="button" class="copy" data-copy="npm install -D csv-locale-lab">Copy</button></div></div><div class="resources"><a href="https://www.npmjs.com/package/csv-locale-lab">npm ↗</a><a href="https://github.com/idiotlabs/csv-locale-lab">GitHub ↗</a><span class="copy-status" role="status" aria-live="polite"></span></div></section>
+<section class="section"><div class="filters"><label>Encoding<select id="encoding"><option value="">All encodings</option><option value="utf-8-bom">UTF-8-BOM</option><option value="cp949">CP949</option><option value="cp932">CP932</option><option value="windows-1256">WINDOWS-1256</option><option value="utf-16le">UTF-16LE</option></select></label><label>Case type<select id="case"><option value="">All cases</option><option value="basic">Basic</option><option value="semicolon">Semicolon</option><option value="multiline">Multiline</option><option value="extension">Extension</option></select></label><label>Search<input id="search" type="search" placeholder="Find a fixture…"></label></div>
+<div class="sectionhead"><h2>Fixture catalog</h2><span id="count" class="count" role="status">15 / 15 FIXTURES</span></div><div id="catalog" class="catalog"><article class="fixture"><span class="tag">UTF-8-BOM / COMMA</span><h3>utf8-bom-basic</h3><pre>[
+  [
+    &quot;name&quot;,
+    &quot;city&quot;
+  ],
+  [
+    &quot;Mina&quot;,
+    &quot;서울&quot;
+  ],
+  [
+    &quot;Zoë&quot;,
+    &quot;Paris&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/utf8-bom-basic.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/utf8-bom-basic.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">UTF-8-BOM / SEMICOLON</span><h3>utf8-bom-semicolon</h3><pre>[
+  [
+    &quot;item&quot;,
+    &quot;price&quot;
+  ],
+  [
+    &quot;Tea; mint&quot;,
+    &quot;12,50&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/utf8-bom-semicolon.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/utf8-bom-semicolon.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">UTF-8-BOM / COMMA</span><h3>utf8-bom-multiline</h3><pre>[
+  [
+    &quot;id&quot;,
+    &quot;note&quot;
+  ],
+  [
+    &quot;1&quot;,
+    &quot;first\nsecond&quot;
+  ],
+  [
+    &quot;2&quot;,
+    &quot;said \&quot;hi\&quot;&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/utf8-bom-multiline.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/utf8-bom-multiline.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">CP949 / COMMA</span><h3>cp949-basic</h3><pre>[
+  [
+    &quot;이름&quot;,
+    &quot;도시&quot;
+  ],
+  [
+    &quot;가람&quot;,
+    &quot;부산&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/cp949-basic.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/cp949-basic.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">CP949 / SEMICOLON</span><h3>cp949-extension</h3><pre>[
+  [
+    &quot;문자&quot;,
+    &quot;값&quot;
+  ],
+  [
+    &quot;똠&quot;,
+    &quot;한글&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/cp949-extension.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/cp949-extension.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">CP949 / COMMA</span><h3>cp949-multiline</h3><pre>[
+  [
+    &quot;번호&quot;,
+    &quot;메모&quot;
+  ],
+  [
+    &quot;1&quot;,
+    &quot;가\r\n나&quot;
+  ],
+  [
+    &quot;2&quot;,
+    &quot;쉼표, 포함&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/cp949-multiline.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/cp949-multiline.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">CP932 / COMMA</span><h3>cp932-basic</h3><pre>[
+  [
+    &quot;名前&quot;,
+    &quot;都市&quot;
+  ],
+  [
+    &quot;さくら&quot;,
+    &quot;東京&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/cp932-basic.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/cp932-basic.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">CP932 / SEMICOLON</span><h3>cp932-semicolon</h3><pre>[
+  [
+    &quot;品名&quot;,
+    &quot;金額&quot;
+  ],
+  [
+    &quot;お茶;緑&quot;,
+    &quot;120&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/cp932-semicolon.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/cp932-semicolon.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">CP932 / COMMA</span><h3>cp932-multiline</h3><pre>[
+  [
+    &quot;番号&quot;,
+    &quot;備考&quot;
+  ],
+  [
+    &quot;1&quot;,
+    &quot;一行\n二行&quot;
+  ],
+  [
+    &quot;2&quot;,
+    &quot;引用\&quot;あり&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/cp932-multiline.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/cp932-multiline.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">WINDOWS-1256 / COMMA</span><h3>windows1256-basic</h3><pre>[
+  [
+    &quot;الاسم&quot;,
+    &quot;المدينة&quot;
+  ],
+  [
+    &quot;ليلى&quot;,
+    &quot;القاهرة&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/windows1256-basic.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/windows1256-basic.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">WINDOWS-1256 / SEMICOLON</span><h3>windows1256-semicolon</h3><pre>[
+  [
+    &quot;صنف&quot;,
+    &quot;سعر&quot;
+  ],
+  [
+    &quot;شاي; أخضر&quot;,
+    &quot;12&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/windows1256-semicolon.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/windows1256-semicolon.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">WINDOWS-1256 / COMMA</span><h3>windows1256-multiline</h3><pre>[
+  [
+    &quot;رقم&quot;,
+    &quot;ملاحظة&quot;
+  ],
+  [
+    &quot;1&quot;,
+    &quot;سطر\r\nآخر&quot;
+  ],
+  [
+    &quot;2&quot;,
+    &quot;قال \&quot;نعم\&quot;&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/windows1256-multiline.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/windows1256-multiline.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">UTF-16LE / COMMA</span><h3>utf16le-basic</h3><pre>[
+  [
+    &quot;name&quot;,
+    &quot;city&quot;
+  ],
+  [
+    &quot;민지&quot;,
+    &quot;서울&quot;
+  ],
+  [
+    &quot;蓮&quot;,
+    &quot;京都&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/utf16le-basic.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/utf16le-basic.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">UTF-16LE / SEMICOLON</span><h3>utf16le-semicolon</h3><pre>[
+  [
+    &quot;item&quot;,
+    &quot;price&quot;
+  ],
+  [
+    &quot;coffee; milk&quot;,
+    &quot;3,50&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/utf16le-semicolon.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/utf16le-semicolon.json" download>↓ Expected JSON</a></div></article><article class="fixture"><span class="tag">UTF-16LE / COMMA</span><h3>utf16le-multiline</h3><pre>[
+  [
+    &quot;id&quot;,
+    &quot;note&quot;
+  ],
+  [
+    &quot;1&quot;,
+    &quot;emoji 🐈\nnext&quot;
+  ],
+  [
+    &quot;2&quot;,
+    &quot;\&quot;quoted\&quot;&quot;
+  ]
+]</pre><div class="actions"><a href="../fixtures/csv/utf16le-multiline.csv" download>↓ CSV bytes</a><a href="../fixtures/csv/utf16le-multiline.json" download>↓ Expected JSON</a></div></article></div><p id="error" role="alert"></p></section>
+<section class="note"><span class="tile small">i</span><div><h3>Use the declared encoding</h3><p>CSV files retain their original bytes. Decode with the listed encoding and delimiter, then compare your parser’s rows with the expected JSON.</p></div></section></main>
+<footer><div class="wrap foot"><span>Dev Input Lab <span class="muted">/ Developer utilities</span></span><span>Local-first · MIT licensed</span></div></footer><script type="module" src="../js/csv.js"></script><script type="module" src="../js/copy.js"></script></body></html>

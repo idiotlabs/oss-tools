@@ -1,0 +1,107 @@
+[
+  {
+    "id": "utf8-bom-basic",
+    "encoding": "utf-8-bom",
+    "delimiter": ",",
+    "source": "utf8-bom-basic.csv",
+    "expected": "utf8-bom-basic.json"
+  },
+  {
+    "id": "utf8-bom-semicolon",
+    "encoding": "utf-8-bom",
+    "delimiter": ";",
+    "source": "utf8-bom-semicolon.csv",
+    "expected": "utf8-bom-semicolon.json"
+  },
+  {
+    "id": "utf8-bom-multiline",
+    "encoding": "utf-8-bom",
+    "delimiter": ",",
+    "source": "utf8-bom-multiline.csv",
+    "expected": "utf8-bom-multiline.json"
+  },
+  {
+    "id": "cp949-basic",
+    "encoding": "cp949",
+    "delimiter": ",",
+    "source": "cp949-basic.csv",
+    "expected": "cp949-basic.json"
+  },
+  {
+    "id": "cp949-extension",
+    "encoding": "cp949",
+    "delimiter": ";",
+    "source": "cp949-extension.csv",
+    "expected": "cp949-extension.json"
+  },
+  {
+    "id": "cp949-multiline",
+    "encoding": "cp949",
+    "delimiter": ",",
+    "source": "cp949-multiline.csv",
+    "expected": "cp949-multiline.json"
+  },
+  {
+    "id": "cp932-basic",
+    "encoding": "cp932",
+    "delimiter": ",",
+    "source": "cp932-basic.csv",
+    "expected": "cp932-basic.json"
+  },
+  {
+    "id": "cp932-semicolon",
+    "encoding": "cp932",
+    "delimiter": ";",
+    "source": "cp932-semicolon.csv",
+    "expected": "cp932-semicolon.json"
+  },
+  {
+    "id": "cp932-multiline",
+    "encoding": "cp932",
+    "delimiter": ",",
+    "source": "cp932-multiline.csv",
+    "expected": "cp932-multiline.json"
+  },
+  {
+    "id": "windows1256-basic",
+    "encoding": "windows-1256",
+    "delimiter": ",",
+    "source": "windows1256-basic.csv",
+    "expected": "windows1256-basic.json"
+  },
+  {
+    "id": "windows1256-semicolon",
+    "encoding": "windows-1256",
+    "delimiter": ";",
+    "source": "windows1256-semicolon.csv",
+    "expected": "windows1256-semicolon.json"
+  },
+  {
+    "id": "windows1256-multiline",
+    "encoding": "windows-1256",
+    "delimiter": ",",
+    "source": "windows1256-multiline.csv",
+    "expected": "windows1256-multiline.json"
+  },
+  {
+    "id": "utf16le-basic",
+    "encoding": "utf-16le",
+    "delimiter": ",",
+    "source": "utf16le-basic.csv",
+    "expected": "utf16le-basic.json"
+  },
+  {
+    "id": "utf16le-semicolon",
+    "encoding": "utf-16le",
+    "delimiter": ";",
+    "source": "utf16le-semicolon.csv",
+    "expected": "utf16le-semicolon.json"
+  },
+  {
+    "id": "utf16le-multiline",
+    "encoding": "utf-16le",
+    "delimiter": ",",
+    "source": "utf16le-multiline.csv",
+    "expected": "utf16le-multiline.json"
+  }
+]

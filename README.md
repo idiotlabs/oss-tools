@@ -1,0 +1,43 @@
+# Dev Input Lab
+
+Live site: https://idiotlabs.github.io/oss-tools/
+
+A dependency-free static toolkit for multilingual input testing. The home page links to a CSV fixture library and a local IME event recorder.
+
+## Run locally
+
+Development requires Node.js 22+ and Python 3.9+. No package installation is needed.
+
+```sh
+npm run serve
+# Open http://localhost:8080/
+npm test
+```
+
+The optional Chromium smoke test runs the site beneath `/oss-tools/` and exercises filtering, downloads and a synthetic composition sequence.
+
+```sh
+CHROME_BIN="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" node tests/browser.mjs
+```
+
+## GitHub Pages
+
+Publish the contents of this directory as the Pages artifact root. Relative URLs support a project path such as `https://OWNER.github.io/oss-tools/` or a domain root. Include the hidden `.nojekyll` file. No server-side code, API keys or build step is required.
+
+For a dedicated repository, use Settings → Pages → Deploy from a branch and select the branch and root directory containing these files. In a monorepo, configure a Pages workflow to upload `oss-tools/` as the Pages artifact. Deployment requires the repository owner's approval and is not performed by this project.
+
+Each tool has a separate HTML page, descriptive title and description, and crawlable navigation. The CSV catalog and download links are present in HTML without JavaScript. Canonical links and the sitemap use the live site URL above.
+
+## CSV fixtures
+
+The 15 CSV files and JSON expectations are copied byte-for-byte from the MIT-licensed `oss-03-csv-locale-lab` fixtures. The manifest names each encoding and delimiter. Download the CSV as bytes and use the declared encoding in your importer. The JSON contains expected arrays of cells, including the header row. CP949 extension characters require a decoder that supports the full code page. Encoding detection is outside the tool's scope.
+
+## IME recordings
+
+Select language, scenario and optional environment details, start recording, then use your operating system's input method to type the displayed synthetic phrase. Finish and download the JSON. For title change, move focus to the second field after confirming the title. For cancel, cancel the composition with your IME. The recorder exports schema version 1 compatible with `ime-atlas validate FILE`, `ime-atlas outcome FILE` and `ime-atlas compare REFERENCE ACTUAL` from `oss-04-ime-atlas`. A local reference can also be compared in the browser.
+
+The recorder captures only allowlisted event types, field names, composition flags, categorized value states, Enter/Escape intent and input types. It never exports typed text, general key values, timestamps or clipboard data. Recording and comparison run in the browser. No analytics or network submission is included. Recordings are marked `recorded` with review count zero. Actual event ordering depends on the OS, browser and IME. Synthetic browser tests do not establish real IME compatibility.
+
+## Verification and licensing
+
+`npm test` checks the record schema, privacy filtering, fixture decoding and static links. The optional browser smoke test uses a temporary Chromium profile and local server. CSV fixtures and IME schema/recorder code originate in the sibling MIT-licensed OSS packages. See `LICENSE`.
